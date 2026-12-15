@@ -286,7 +286,7 @@
             <p>Мы не продаём данные третьим лицам, кроме платёжных систем для проведения транзакций.</p>
             <h3>4. Контакты</h3>
             <p>По вопросам: <a href="mailto:gamemastersgaming@yandex.ru" style="color:#a5b4fc;">gamemastersgaming@yandex.ru</a></p>
-            <p style="margin-top:20px; font-size:0.85rem;">Дата обновления: 14 декабря 2026 г.</p>
+            <p style="margin-top:20px; font-size:0.85rem;">Дата обновления: 15 декабря 2026 г.</p>
         </div>
     </div>
 
@@ -301,10 +301,11 @@
             <h3>2. Права и обязанности</h3>
             <p>Пользователь обязуется использовать сервис в законных целях. Администрация вправе изменять условия.</p>
             <h3>3. Оплата и возвраты</h3>
-            <p>Платежи осуществляются через платёжные системы. Возврат цифровых товаров не производится, если иное не предусмотрено законом.</p>
+            <p>Платежи осуществляются через платёжные системы. Возврат цифровых товаров надлежащего качества не производится, если иное не предусмотрено законом.</p>
+            <p><strong>Гарантии:</strong> Доставка цифрового товара осуществляется моментально после подтверждения оплаты. Гарантийный срок на цифровые товары составляет 24 часа с момента покупки. В случае технической невозможности предоставить товар, Пользователь вправе запросить возврат средств или замену товара в течение указанного срока.</p>
             <h3>4. Контакты</h3>
             <p><a href="mailto:gamemastersgaming@yandex.ru" style="color:#a5b4fc;">gamemastersgaming@yandex.ru</a></p>
-            <p style="margin-top:20px; font-size:0.85rem;">Дата обновления: 14 декабря 2026 г.</p>
+            <p style="margin-top:20px; font-size:0.85rem;">Дата обновления: 15 декабря 2026 г.</p>
         </div>
     </div>
 
@@ -408,15 +409,13 @@
         });
 
         // Выбор тарифа
-        const selectedTariffs = {}; // { appName: {name, price} }
+        const selectedTariffs = {};
 
         function selectTariff(el, appName) {
-            // Убираем выделение у других тарифов в этой же карточке
             const card = el.closest('.card');
             card.querySelectorAll('.tariff').forEach(t => t.classList.remove('selected'));
             el.classList.add('selected');
             
-            // Сохраняем выбор
             selectedTariffs[appName] = {
                 name: el.getAttribute('data-name'),
                 price: el.getAttribute('data-price')
@@ -447,7 +446,6 @@
             document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
             el.classList.add('selected');
             
-            // Скрываем форму карты, если выбрано СБП
             const cardForm = document.getElementById('cardForm');
             const methodName = el.querySelector('.payment-method-name').textContent;
             if (methodName === 'СБП') {
@@ -459,9 +457,6 @@
 
         // Обработка "оплаты" (имитация)
         function processPayment() {
-            const selectedMethod = document.querySelector('.payment-method.selected .payment-method-name').textContent;
-            
-            // Показываем "успех"
             closePayment();
             showToast('✅ Тестовая оплата прошла успешно! Средства не списаны. Чек отправлен на email.');
         }
